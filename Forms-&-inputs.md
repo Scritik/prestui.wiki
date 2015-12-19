@@ -95,10 +95,7 @@ fixed-width|yes|xs / sm / md / lg / xl / xxl
 Add the following code in your module to make sure jQuery UI is loaded:
 
 ```
-if (_PS_VERSION_ < '1.5')
-	includeDatepicker('');
-else
-	$this->context->controller->addJqueryUI('ui.datepicker');
+$this->context->controller->addJqueryUI('ui.datepicker');
 ```
 
 attribute|optional|value|comment
