@@ -1,77 +1,58 @@
-### Tabs
+### PHP Code
 
-``` html
-<ps-tabs>
-
-	<ps-tab-nav>
-		<li riot-tag="ps-tab-nav-item" target="tab1" class="active">Tab 1</li>
-		<li riot-tag="ps-tab-nav-item" target="tab2">Tab 2</li>
-	</ps-tab-nav>
-
-	<ps-tab-content>
-		<div id="tab1" class="tab-pane active">
-			// Content 1
-		</div>
-		<div id="tab2" class="tab-pane">
-			// Content 2
-		</div>
-	</ps-tab-content>
-
-</ps-tabs>
 ```
-####`<li riot-tag="ps-tab-nav-item">`
+$this->smarty->assign(array(
+	'data' => Tools::jsonEncode(array(
+		'columns' => array(
+			array('content' => 'ID', 'key' => 'id', 'center' => true),
+			array('content' => 'Email', 'key' => 'email'),
+			array('content' => 'Name', 'key' => 'name'),
+		),
+		'rows' => array(
+			array('id' => 1, 'email' => 'bob@google.com', 'name' => 'Bob'),
+			array('id' => 2, 'email' => 'john@google.com', 'name' => 'John')
+		),
+		'rows_actions' => array(
+			array('title' => 'Edit', 'action' => 'edit_employee', 'icon' => 'pencil', 'img' => '../img/admin/edit.gif'),
+			array('title' => 'Delete', 'action' => 'delete_employee', 'icon' => 'trash', 'img' => '../img/admin/delete.gif')
+		),
+		'top_actions' => array(
+			array('title' => 'Add employee', 'action' => 'add_employee', 'icon' => 'add', 'img' => 'themes/default/img/process-icon-new.png'),
+		),
+		'url_params' => array('configure' => $this->name),
+		'identifier' => 'id'
+	))
+));
+```
 
-Content of this tag is the tab's name
+- The data variable must be json encoded
+- columns contains the table's columns:
+	- content is the column's title
+	- key is the index for the rows' array
+	- center is optionnal and used to center the column's title
+- rows contains the tables's rows. Must be a key/value array.
+- rows_actions are buttons at the end of each rows
+	- title is the button's name
+	- action is the name of the action used on backend
+	- icon is button's icon on PS 1.6.
+	- img is button's image on PS 1.5
+- top_actions are global action (like adding a new entry)
+	- title is the button's name
+	- action is the name of the action used on backend
+	- icon is button's icon on PS 1.6.
+	- img is button's image on PS 1.5
+- url_params are additional params to add to each link. For example, the 'configure' params if you use PrestUI inside a module
+- identifier is the primary key of 'rows' to add to each link.
+
+### HTML code
+
+```
+<ps-table header="{l s='Employees'}" icon="icon-users" content="{$data|escape:'htmlall':'UTF-8'}" no-items-text="{l s='No items found'}"></ps-table>
+```
 
 attribute|optional|value|comment
 ---------|--------|-----|-------
-class|yes|active|Add this attribute to choose the active tab
-target|no|tab-content's id|
-
-### Alerts
-
-``` html
-<ps-alert-success>Saved with success!</ps-alert-success>
-
-<ps-alert-error>Oops, something went wrong!</ps-alert-error>
-
-<ps-alert-hint>Remember to save after any modification</ps-alert-hint>
-
-<ps-alert-warn>You need to update!</ps-alert-warn>
-```
-
-### Panel
-
-Content of this tag is the panel's content
-
-``` html
-<ps-panel icon="icon-cogs" img="../img/t/AdminBackup.gif" header="My panel">
-
-	// Your code
-
-	<ps-panel-footer>
-		<ps-panel-footer-submit title="save" icon="save" direction="right" name="submitPanel"></ps-panel-footer-submit>
-		<ps-panel-footer-link title="Back to Google" icon="back" href="http://google.fr" direction="left">
-	</ps-panel-footer>
-
-</ps-panel>
-```
-
-####`<ps-panel>`
-
-attribute|optional|value|comment
----------|--------|-----|-------
-icon|yes|icon's name|Only for PS 1.6
-img|yes|icon's path|Path. Only for PS 1.5
-header|yes|text|Panel's title. HTML allowed.
-
-####`<ps-panel-footer-submit>` and `<ps-panel-footer-link>`
-
-attribute|optional|value|comment
----------|--------|-----|-------
-label|no|text|
-name|no|text|
-title|no|text|Button's label
-direction|no|right / left|Button's position
-icon|no|icon's name|Only for PS 1.6
-img|no|icon's path|Only for PS 1.5
+header|no|text|Table's title
+icon|yes|class|Table's icon. Only on 1.6.
+content|no|json|Table's data. Need to be escaped to be valid with PrestaShop's validator
+no-items-text|no|Text|Text if table is empty
