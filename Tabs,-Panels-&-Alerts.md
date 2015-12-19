@@ -62,7 +62,7 @@ Content of this tag is the panel's content
 attribute|optional|value|comment
 ---------|--------|-----|-------
 icon|yes|icon's name|Only for PS 1.6
-img|yes|icon's path|Path. Only for PS 1.5 and 1.4
+img|yes|icon's path|Path. Only for PS 1.5
 header|yes|text|Panel's title. HTML allowed.
 
 ####`<ps-panel-footer-submit>` and `<ps-panel-footer-link>`
@@ -74,4 +74,4 @@ name|no|text|
 title|no|text|Button's label
 direction|no|right / left|Button's position
 icon|no|icon's name|Only for PS 1.6
-img|no|icon's path|Only for PS 1.5 and 1.4
+img|no|icon's path|Only for PS 1.5
