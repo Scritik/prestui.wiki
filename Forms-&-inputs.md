@@ -3,7 +3,7 @@
 Remember to wrap your inputs into a `<form class="form-horizontal">` on PS 1.6
 
 ``` html
-<ps-input-text name="ps_input" label="Text input" help="Need some help?" size="10" value="PrestaShop rocks" required="true" suffix="suffix" prefix="prefix" hint="That's right baby" fixed-width="lg"></ps-input-text>
+<ps-input-text name="ps_input" label="Text input" help="Need some help?" size="10" value="PrestaShop rocks" required-input="true" suffix="suffix" prefix="prefix" hint="That's right baby" fixed-width="lg"></ps-input-text>
 
 <ps-form-group name="my_select" label="Select">
 	<select name="my_select">
@@ -39,7 +39,7 @@ attribute|optional|value|comment
 label|no|text|
 help|yes|text|Some help under the field
 hint|yes|text|Hidden help inside label's text
-required|yes|true|Mark a field as required
+required-input|yes|true|Mark a field as required
 
 You can use `<ps-form-group>` to wrap form fields, a select for exemple.
 
