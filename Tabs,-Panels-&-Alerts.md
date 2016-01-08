@@ -51,7 +51,7 @@ Content of this tag is the panel's content
 
 	<ps-panel-footer>
 		<ps-panel-footer-submit title="save" icon="save" direction="right" name="submitPanel"></ps-panel-footer-submit>
-		<ps-panel-footer-link title="Back to Google" icon="back" href="http://google.fr" direction="left">
+		<ps-panel-footer-link title="Back to Google" icon="back" href="http://google.fr" direction="left"></ps-panel-footer-link>
 	</ps-panel-footer>
 
 </ps-panel>
