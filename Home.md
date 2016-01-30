@@ -1,1 +1,1 @@
-Welcome to the prestui wiki!
+Choose a category in the right menu to access tags documentation.
