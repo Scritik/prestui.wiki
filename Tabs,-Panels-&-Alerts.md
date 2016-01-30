@@ -17,9 +17,13 @@
 
 </ps-tabs>
 ```
-####`<ps-tab>`
+####`<ps-tabs>`
 
-Content of this tag is the tab's name
+attribute|optional|value|ps version|comment
+---------|--------|-----|---------|-------
+position|no|`left` / `top`|All|
+
+####`<ps-tab>`
 
 attribute|optional|value|ps version|comment
 ---------|--------|-----|---------|-------
