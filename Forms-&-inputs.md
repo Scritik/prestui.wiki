@@ -2,93 +2,174 @@
 
 Remember to wrap your inputs into a `<form class="form-horizontal">` on PS 1.6
 
+Examples:
 ``` html
-<ps-input-text name="ps_input" label="Text input" help="Need some help?" size="10" value="PrestaShop rocks" required-input="true" suffix="suffix" prefix="prefix" hint="That's right baby" fixed-width="lg"></ps-input-text>
+<form class="form-horizontal">
 
-<ps-form-group name="my_select" label="Select">
-	<select name="my_select">
-		<option value="presta">Presta</option>
-		<option value="shop">Shop</option>
-	</select>
-</ps-form-group>
+	<ps-input-text name="ps_input" label="Text input" help="Need some help?" size="10" value="PrestaShop rocks" required-input="true" suffix="suffix" prefix="prefix" hint="That's right baby" fixed-width="lg"></ps-input-text>
 
-<ps-switch name="switch" label="Switch" yes="Yes" no="No" active="true"></ps-switch>
+	<ps-textarea label="TinyMCE" name="tinymce" rich-editor="true" rows="20"><h2>My title</h2></ps-textarea>
 
-<ps-radios label="Radios">
-	<ps-radio name="ps_radio" value="1">Yes</ps-radio>
-	<ps-radio name="ps_radio" value="0" checked="true">No</ps-radio>
-</ps-radios>
+	<ps-form-group name="my_select" label="Select">
+		<select name="my_select">
+			<option value="presta">Presta</option>
+			<option value="shop">Shop</option>
+		</select>
+	</ps-form-group>
 
-<ps-checkboxes label="Checkboxes">
-	<ps-checkbox name="versions[]" value="1.4">1.4</ps-checkbox>
-	<ps-checkbox name="versions[]" value="1.5" checked="true">1.5</ps-checkbox>
-	<ps-checkbox name="versions[]" value="1.6">1.6</ps-checkbox>
-</ps-checkboxes>
+	<ps-switch name="switch" label="Switch" yes="Yes" no="No" active="true"></ps-switch>
 
-<ps-color-picker label="Color" name="color_picker"></ps-color-picker>
+	<ps-radios label="Radios">
+		<ps-radio name="ps_radio" value="1">Yes</ps-radio>
+		<ps-radio name="ps_radio" value="0" checked="true">No</ps-radio>
+	</ps-radios>
 
-<ps-date-picker id="date_picker" name="date_picker" label="My datepicker" value="03/05/2015"></ps-date-picker>
+	<ps-checkboxes label="Checkboxes">
+		<ps-checkbox name="versions[]" value="1.4">1.4</ps-checkbox>
+		<ps-checkbox name="versions[]" value="1.5" checked="true">1.5</ps-checkbox>
+		<ps-checkbox name="versions[]" value="1.6">1.6</ps-checkbox>
+	</ps-checkboxes>
 
-<ps-password label="Your password"></ps-password>
+	<ps-color-picker label="Color" name="color_picker"></ps-color-picker>
+
+	<ps-date-picker id="date_picker" name="date_picker" label="My datepicker" value="03/05/2015"></ps-date-picker>
+
+	<ps-password label="Your password"></ps-password>
+
+	<ps-input-text-lang name="ps_input_lang" label="Text input lang" help="Need some help?" size="60" col-lg="5" active-lang="1">
+		<div riot-tag="ps-input-text-lang-value" iso-lang="fr" id-lang="1" lang-name="French" value="Mon texte"></div>
+		<div riot-tag="ps-input-text-lang-value" iso-lang="en" id-lang="2" lang-name="English" value="My text"></div>
+	</ps-input-text-lang>
+
+	<ps-textarea-lang name="ps_textarea_lang" label="Text input lang" help="Need some help?" col-lg="10" rows="10" cols="40" active-lang="2" rich-editor="true">
+		<div riot-tag="ps-textarea-lang-value" iso-lang="fr" id-lang="1" lang-name="French"></div>
+		<div riot-tag="ps-textarea-lang-value" iso-lang="en" id-lang="2" lang-name="English"><h3>My english text textarea</h3></div>
+	</ps-textarea-lang>
+
+</form>
 ```
 
-####`<ps-form-group>`, `<ps-radios>`, `<ps-checkboxes>` and all the form tags (except `ps-radio` and `ps-checkbox`) include the following attributes:
 
-attribute|optional|value|comment
----------|--------|-----|-------
-label|no|text|
-help|yes|text|Some help under the field
-hint|yes|text|Hidden help inside label's text
-required-input|yes|true|Mark a field as required
+####`<ps-checkboxes>`, `<ps-radios>` and all the form tags (except mentioned ones) include the following attributes:
 
-You can use `<ps-form-group>` to wrap form fields, a select for exemple.
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+label|no|text|All|
+help|yes|text|All|Some help under the field
+hint|yes|text|1.6+|Hidden help inside label's text
+required-input|yes|true|All|Mark a field as required
 
-####`<ps-input-text>`
+If you're missing a special input, you can use `<ps-form-group>`, with the previous attributes, to wrap your custom code (a select for example).
 
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text|
-size|yes|int|Input's size for PS 1.5/1.4
-fixed-width|yes|xs / sm / md / lg / xl / xxl
-prefix|yes|text|
-suffix|yes|text|
-placeholder|yes|text|
-
-####`<ps-switch>`
-
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text|
-yes|no|text|Label for the active state
-no|no|text|Label for the deactive state
-active|yes|true / false|Switch's state
 
 ####`<ps-radio>`
 
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text|
-value|no|text|
-checked|yes|true / false|radio's state
-content|no|radio's label
+Do not have default attributes
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+value|no|text|All|
+checked|yes|`true` / `false`|All|radio's state
+content|no|text|All|radio's label
+
 
 ####`<ps-checkbox>`
 
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text|
-value|no|text|
-checked|yes|true / false|checkbox's state
-content|no|checkbox's label
+Do not have default attributes
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+value|no|text|All|
+checked|yes|`true` / `false`|All|checkbox's state
+content|no|text|All|checkbox's label
+
+####`<ps-input-text>`
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+size|yes|int|1.5
+fixed-width|yes|`xs` / `sm` / `md` / `lg` / `xl` / `xxl`|1.6+
+prefix|yes|text|All|
+suffix|yes|text|All|
+placeholder|yes|text|All|
+
+
+####`<ps-input-text-lang>`
+
+Used with `<div riot-tag="ps-input-text-lang-value">`.
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+size|yes|int|1.5|input's width
+col-lg|yes|int|1.6+|input's width
+active-lang|no|int|All|first lang to show
+
+####`<div riot-tag="ps-input-text-lang-value">`
+
+This tag is applied on a div because of PrestaShop's JS code to switch languages.
+Use one tag per lang inside `<ps-input-text-lang>`
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+iso-lang|no|iso|All
+id-lang|no|int|All
+lang-name|no|text|All
+
+####`<ps-textarea>`
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+cols|yes|int|1.5
+rows|yes|int|All
+rich-editor|yes|`true` / `false`|All|`true` to use TinyMCE
+
+####`<ps-textarea-lang>`
+
+Used with `<div riot-tag="ps-textarea-lang-value">`.
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+cols|yes|int|1.5
+rows|yes|int|All
+col-lg|yes|int|1.6+|input's width
+rich-editor|yes|`true` / `false`|All|`true` to use TinyMCE
+
+####`<div riot-tag="ps-textarea-lang-value">`
+
+This tag is applied on a div because of PrestaShop's JS code to switch languages.
+Use one tag per lang inside `<ps-textarea-lang>`
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+iso-lang|no|iso|All
+id-lang|no|int|All
+lang-name|no|text|All
+
+####`<ps-switch>`
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All|
+yes|no|text|All|Label for the active state
+no|no|text|All|Label for the deactive state
+active|yes|`true` / `false`|All|Switch's state
+
 
 ####`<ps-color-picker>`
 
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text
-value|no|text|HEX default color. Default: #000000
-size|yes|int|Default: 20
-fixed-width|yes|xs / sm / md / lg / xl / xxl
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All
+value|no|hex|All|Default: #000000
+size|yes|int|1.5|Default: 20
+fixed-width|yes|`xs` / `sm` / `md` / `lg` / `xl` / `xxl`|1.6+
+
 
 ####`<ps-date-picker>`
 
@@ -98,15 +179,15 @@ Add the following code in your module to make sure jQuery UI is loaded:
 $this->context->controller->addJqueryUI('ui.datepicker');
 ```
 
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text
-value|no|text|default date
-size|yes|int
-fixed-width|yes|xs / sm / md / lg / xl / xxl
-
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All
+value|no|text|All|default date
+size|yes|int|1.5
+fixed-width|yes|`xs` / `sm` / `md` / `lg` / `xl` / `xxl`|1.6+
+  
 ####`<ps-password>`
 
-attribute|optional|value|comment
----------|--------|-----|-------
-name|no|text
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All
