@@ -166,7 +166,7 @@ active|yes|`true` / `false`|All|Switch's state
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
 name|no|text|All
-value|no|hex|All|Default: #000000
+color|no|hex|All|Default: #000000
 size|yes|int|1.5|Default: 20
 fixed-width|yes|`xs` / `sm` / `md` / `lg` / `xl` / `xxl`|1.6+
 
