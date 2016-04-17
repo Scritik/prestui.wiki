@@ -3,7 +3,7 @@
 ``` html
 <ps-tabs position="left">
 
-	<ps-tab title="Tab 1" active="true" id="tab1" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif">
+	<ps-tab title="Tab 1" active="true" id="tab1" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif" fa="cogs">
 		// content 1
 	</ps-tab>
 
@@ -31,8 +31,10 @@ active|yes|`true` / `false`|All|Use this attribute to choose the active tab
 id|no|text|All|unique id
 title|no|text|All|tab's name
 icon|yes|text|1.6+|icon's class name.
-img|yes|text|1.5|icon path (16x16).
+img|yes|text|1.5|icon path (16x16) if you don't use font-awesome
+fa|yes|text|1.5|icon's class name if you use font-awesome
 panel|yes|`true` / `false`|All|Wrap tab's content into a panel (default: `true`)
+
 
 ### Alerts
 
@@ -68,7 +70,8 @@ Content of this tag is the panel's content
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
 icon|yes|icon's name|1.6+|icon's class name.
-img|yes|icon's path|1.5|icon's path (16x16).
+img|yes|text|1.5|icon path (16x16) if you don't use font-awesome
+fa|yes|text|1.5|icon's class name if you use font-awesome
 header|yes|text|All|Panel's title. HTML allowed.
 
 ####`<ps-panel-footer-submit>` and `<ps-panel-footer-link>`
@@ -80,4 +83,5 @@ name|no|text|All|
 direction|no|`right` / `left`|All|Button's position
 title|no|text|All|Button's label
 icon|no|icon's name|1.6+|
-img|no|icon's path|1.5|
+img|yes|text|1.5|icon path (16x16) if you don't use font-awesome
+fa|yes|text|1.5|icon's class name if you use font-awesome
