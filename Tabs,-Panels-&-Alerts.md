@@ -25,6 +25,8 @@ position|no|`left` / `top`|All|
 
 ####`<ps-tab>`
 
+Remember to load Font-Awesome in your module if you want to use it with PrestUI!
+
 attribute|optional|value|ps version|comment
 ---------|--------|-----|---------|-------
 active|yes|`true` / `false`|All|Use this attribute to choose the active tab
@@ -67,6 +69,8 @@ Content of this tag is the panel's content
 
 ####`<ps-panel>`
 
+Remember to load Font-Awesome in your module if you want to use it with PrestUI!
+
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
 icon|yes|icon's name|1.6+|icon's class name.
@@ -75,6 +79,8 @@ fa|yes|text|1.5|icon's class name if you use font-awesome
 header|yes|text|All|Panel's title. HTML allowed.
 
 ####`<ps-panel-footer-submit>` and `<ps-panel-footer-link>`
+
+Remember to load Font-Awesome in your module if you want to use it with PrestUI!
 
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
