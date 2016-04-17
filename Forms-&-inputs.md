@@ -163,18 +163,18 @@ active|yes|`true` / `false`|All|Switch's state
 
 ####`<ps-color-picker>`
 
+Add the following code in your module to make sure jQuery's colorpicker is loaded:
+
+```
+$this->context->controller->addJqueryPlugin('colorpicker');
+```
+
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
 name|no|text|All
 color|no|hex|All|Default: #000000
 size|yes|int|1.5|Default: 20
 fixed-width|yes|`xs` / `sm` / `md` / `lg` / `xl` / `xxl`|1.6+
-
-Add the following code in your module to make sure jQuery's colorpicker is loaded:
-
-```
-$this->context->controller->addJqueryPlugin('colorpicker');
-```
 
 ####`<ps-date-picker>`
 
