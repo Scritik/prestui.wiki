@@ -32,6 +32,7 @@ id|no|text|All|unique id
 title|no|text|All|tab's name
 icon|yes|text|1.6+|icon's class name.
 img|yes|text|1.5|icon path (16x16).
+panel|yes|`true` / `false`|All|Wrap tab's content into a panel (default: `true`)
 
 ### Alerts
 
