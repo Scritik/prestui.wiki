@@ -48,6 +48,8 @@ $this->smarty->assign(array(
 - url_params are additional params to add to each link. For example, the 'configure' params if you use PrestUI inside a module
 - identifier is the primary key of 'rows' to add to each link.
 
+Remember to load Font-Awesome in your module if you want to use it with PrestUI!
+
 ### HTML code
 
 ```
