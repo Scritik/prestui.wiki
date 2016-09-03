@@ -57,7 +57,11 @@ Content of this tag is the panel's content
 ``` html
 <ps-panel icon="icon-cogs" img="../img/t/AdminBackup.gif" header="My panel">
 
-	// Your code
+	// Some tags
+
+	<ps-panel-divider></ps-panel-divider>
+
+	// Some tags
 
 	<ps-panel-footer>
 		<ps-panel-footer-submit title="save" icon="process-icon-save" direction="right" name="submitPanel"></ps-panel-footer-submit>
@@ -91,3 +95,7 @@ title|no|text|All|Button's label
 icon|no|icon's name|1.6+|
 img|yes|text|1.5|icon path (16x16) if you don't use font-awesome
 fa|yes|text|1.5|icon's class name if you use font-awesome
+
+####`<ps-panel-divider>`
+
+Separate content in a panel with a line
