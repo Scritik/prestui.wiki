@@ -3,15 +3,15 @@
 ``` html
 <ps-tabs position="left">
 
-	<ps-tab title="Tab 1" active="true" id="tab1" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif" fa="cogs">
+	<ps-tab label="Tab 1" active="true" id="tab1" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif" fa="cogs">
 		// content 1
 	</ps-tab>
 
-	<ps-tab title="Tab 2" id="tab2" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif">
+	<ps-tab label="Tab 2" id="tab2" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif">
 		// content 2
 	</ps-tab>
 
-	<ps-tab title="Tab 3" id="tab3">
+	<ps-tab label="Tab 3" id="tab3">
 		// content 3
 	</ps-tab>
 
@@ -31,7 +31,7 @@ attribute|optional|value|ps version|comment
 ---------|--------|-----|---------|-------
 active|yes|`true` / `false`|All|Use this attribute to choose the active tab
 id|no|text|All|unique id
-title|no|text|All|tab's name
+label|no|text|All|tab's name
 icon|yes|text|1.6+|icon's class name.
 img|yes|text|1.5|icon path (16x16) if you don't use font-awesome
 fa|yes|text|1.5|icon's class name if you use font-awesome
