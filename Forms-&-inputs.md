@@ -10,11 +10,8 @@ Examples:
 
 	<ps-textarea label="TinyMCE" name="tinymce" rich-editor="true" rows="20"><h2>My title</h2></ps-textarea>
 
-	<ps-form-group name="my_select" label="Select">
-		<select name="my_select">
-			<option value="presta">Presta</option>
-			<option value="shop">Shop</option>
-		</select>
+	<ps-form-group label="Custom input">
+		// Your custom input
 	</ps-form-group>
 
 	<ps-switch name="switch" label="Switch" yes="Yes" no="No" active="true"></ps-switch>
@@ -46,11 +43,15 @@ Examples:
 		<div riot-tag="ps-textarea-lang-value" iso-lang="en" id-lang="2" lang-name="English"><h3>My english text textarea</h3></div>
 	</ps-textarea-lang>
 
+	<ps-select label="Select input" name="ps_select" chosen='true'>
+		<option value="test">test</option>
+	</ps-select>
+
 </form>
 ```
 
 
-####`<ps-checkboxes>`, `<ps-radios>` and all the form tags (except mentioned ones) include the following attributes:
+#### All the form tags (except mentioned ones) include the following attributes:
 
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
@@ -159,7 +160,21 @@ name|no|text|All|
 yes|no|text|All|Label for the active state
 no|no|text|All|Label for the deactive state
 active|yes|`true` / `false`|All|Switch's state
+on-change|yes|js function name|All|Fired when the switch state changes. The first arg of the function is the switch state.
 
+```html
+	<ps-switch on-change="logSwitch"></ps-switch>
+```
+
+```js
+	function logSwitch(status) {
+		if (status)
+			console.log('It\'s on!');
+		else
+			console.log('It\'s off!');
+	}
+
+```
 
 ####`<ps-color-picker>`
 
@@ -196,3 +211,23 @@ fixed-width|yes|`xs` / `sm` / `md` / `lg` / `xl` / `xxl`|1.6+
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
 name|no|text|All
+
+####`<ps-select>`
+
+attribute|optional|value|ps version|comment
+---------|--------|-----|----------|-------
+name|no|text|All
+chosen|yes|`true` / `false`|All|Use Chosen library
+on-change|yes|js function name|All|Fired when the select value changes. The first arg of the function is the value select.
+
+```html
+	<ps-select on-change="logSelect">
+		// options
+	</ps-select>
+```
+
+```js
+	function logSelect(value) {
+		console.log(value);
+	}
+```
