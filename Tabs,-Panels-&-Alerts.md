@@ -3,7 +3,7 @@
 ``` html
 <ps-tabs position="left">
 
-	<ps-tab label="Tab 1" active="true" id="tab1" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif" fa="cogs">
+	<ps-tab label="Tab 1" active="true" badge="42" id="tab1" icon="icon-AdminParentModules" img="../img/t/AdminBackup.gif" fa="cogs">
 		// content 1
 	</ps-tab>
 
@@ -35,6 +35,7 @@ label|no|text|All|tab's name
 icon|yes|text|1.6+|icon's class name.
 img|yes|text|1.5|icon path (16x16) if you don't use font-awesome
 fa|yes|text|1.5|icon's class name if you use font-awesome
+badge|yes|text|All|
 panel|yes|`true` / `false`|All|Wrap tab's content into a panel (default: `true`)
 
 
