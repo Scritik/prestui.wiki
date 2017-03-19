@@ -34,13 +34,13 @@ Examples:
 	<ps-password label="Your password"></ps-password>
 
 	<ps-input-text-lang name="ps_input_lang" label="Text input lang" help="Need some help?" size="60" col-lg="5" active-lang="1">
-		<div riot-tag="ps-input-text-lang-value" iso-lang="fr" id-lang="1" lang-name="French" value="Mon texte"></div>
-		<div riot-tag="ps-input-text-lang-value" iso-lang="en" id-lang="2" lang-name="English" value="My text"></div>
+		<div data-is="ps-input-text-lang-value" iso-lang="fr" id-lang="1" lang-name="French" value="Mon texte"></div>
+		<div data-is="ps-input-text-lang-value" iso-lang="en" id-lang="2" lang-name="English" value="My text"></div>
 	</ps-input-text-lang>
 
 	<ps-textarea-lang name="ps_textarea_lang" label="Text input lang" help="Need some help?" col-lg="10" rows="10" cols="40" active-lang="2" rich-editor="true">
-		<div riot-tag="ps-textarea-lang-value" iso-lang="fr" id-lang="1" lang-name="French"></div>
-		<div riot-tag="ps-textarea-lang-value" iso-lang="en" id-lang="2" lang-name="English"><h3>My english text textarea</h3></div>
+		<div data-is="ps-textarea-lang-value" iso-lang="fr" id-lang="1" lang-name="French"></div>
+		<div data-is="ps-textarea-lang-value" iso-lang="en" id-lang="2" lang-name="English"><h3>My english text textarea</h3></div>
 	</ps-textarea-lang>
 
 	<ps-select label="Select input" name="ps_select" chosen='true'>
@@ -48,6 +48,16 @@ Examples:
 	</ps-select>
 
 </form>
+```
+
+If you want to use TinyMCE, make sure to load all the required js files in your module. Depending on the PS version, it will use the good file.
+
+``` php
+$this->context->controller->addJS(array(
+    _PS_JS_DIR_.'tiny_mce/tiny_mce.js',
+    _PS_JS_DIR_.'tinymce.inc.js',
+    _PS_JS_DIR_.'admin/tinymce.inc.js'
+));
 ```
 
 
@@ -100,7 +110,7 @@ placeholder|yes|text|All|
 
 ####`<ps-input-text-lang>`
 
-Used with `<div riot-tag="ps-input-text-lang-value">`.
+Used with `<div data-is="ps-input-text-lang-value">`.
 
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
@@ -109,9 +119,9 @@ size|yes|int|1.5|input's width
 col-lg|yes|int|1.6+|input's width
 active-lang|no|int|All|first lang to show
 
-####`<div riot-tag="ps-input-text-lang-value">`
+####`<div data-is="ps-input-text-lang-value">`
 
-This tag is applied on a div because of PrestaShop's JS code to switch languages.
+This tag is applied on a div because of PrestaShop's JS code that switch languages.
 Use one tag per lang inside `<ps-input-text-lang>`
 
 attribute|optional|value|ps version|comment
@@ -131,7 +141,7 @@ rich-editor|yes|`true` / `false`|All|`true` to use TinyMCE
 
 ####`<ps-textarea-lang>`
 
-Used with `<div riot-tag="ps-textarea-lang-value">`.
+Used with `<div data-is="ps-textarea-lang-value">`.
 
 attribute|optional|value|ps version|comment
 ---------|--------|-----|----------|-------
@@ -141,9 +151,9 @@ rows|yes|int|All
 col-lg|yes|int|1.6+|input's width
 rich-editor|yes|`true` / `false`|All|`true` to use TinyMCE
 
-####`<div riot-tag="ps-textarea-lang-value">`
+####`<div data-is="ps-textarea-lang-value">`
 
-This tag is applied on a div because of PrestaShop's JS code to switch languages.
+This tag is applied on a div because of PrestaShop's JS code that switch languages.
 Use one tag per lang inside `<ps-textarea-lang>`
 
 attribute|optional|value|ps version|comment
