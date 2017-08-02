@@ -53,7 +53,7 @@ Remember to load Font-Awesome in your module if you want to use it with PrestUI!
 ### HTML code
 
 ```
-<ps-table header="{l s='Employees'}" icon="icon-users" content="{$data|escape:'htmlall':'UTF-8'}" no-items-text="{l s='No items found'}"></ps-table>
+<ps-table header="{l s='Employees'}" icon="icon-users" content="{$data|replace:'{':'\{'|replace:'}':'\}'|escape:'htmlall':'UTF-8'}" no-items-text="{l s='No items found'}"></ps-table>
 ```
 
 attribute|optional|value|comment
