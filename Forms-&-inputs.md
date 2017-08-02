@@ -170,7 +170,7 @@ name|no|text|All|
 yes|no|text|All|Label for the active state
 no|no|text|All|Label for the deactive state
 active|yes|`true` / `false`|All|Switch's state
-on-change|yes|js function name|All|Fired when the switch state changes. The first arg of the function is the switch state.
+on-switch|yes|js function name|All|Fired when the switch state changes. The first arg of the function is the switch state.
 
 ```html
 	<ps-switch on-change="logSwitch"></ps-switch>
